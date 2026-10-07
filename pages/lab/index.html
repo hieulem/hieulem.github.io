@@ -68,7 +68,7 @@
       font-size: 0.96rem;
       font-weight: 760;
       padding: 0.55rem 0.85rem;
-      border-radius: 999px;
+      border-radius: 4px;
       transition: color 0.16s ease, background 0.16s ease, transform 0.16s ease;
     }
 
@@ -267,12 +267,47 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .pub-thumbnail,
-    .pub-thumbnail img { display: none; }
+    .pub-thumbnail {
+      display: flex;
+      position: relative;
+      z-index: 2;
+      flex: 0 0 1.8rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--muted);
+      transition: flex-basis 0.18s ease, width 0.18s ease, height 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pub-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .pub-thumbnail:hover {
+      flex: 0 1 auto;
+      width: auto;
+      height: auto;
+      max-width: min(18rem, calc(100vw - 7.5rem));
+      max-height: 18rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .pub-thumbnail:hover img {
+      width: auto;
+      height: auto;
+      max-width: min(18rem, calc(100vw - 7.5rem));
+      max-height: 18rem;
+      object-fit: contain;
+    }
 
     .pub-content {
       display: flex;
       flex: 1;
+      position: relative;
+      z-index: 1;
       min-width: 0;
       flex-direction: column;
       justify-content: space-between;
@@ -703,11 +738,16 @@
     border: 1px solid var(--line) !important;
     border-radius: 8px !important;
     background: #ffffff !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
 
   .area-button {
     min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1.9rem minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    overflow: visible !important;
     padding: 0.75rem 0.85rem !important;
     border: 0 !important;
     border-bottom: 1px solid var(--line) !important;
@@ -719,16 +759,47 @@
   }
 
   .area-button:last-child { border-bottom: 0 !important; }
+  .area-button:first-child { border-top-left-radius: 7px !important; border-top-right-radius: 7px !important; }
+  .area-button:last-child { border-bottom-left-radius: 7px !important; border-bottom-right-radius: 7px !important; }
   .area-button::before,
   .area-button::after { display: none !important; background: none !important; }
 
-  .area-button:hover,
+  .area-button:hover { background: #f7f8fa !important; }
+
   .area-button.active {
-    background: #f7f8fa !important;
+    background: color-mix(in srgb, var(--topic-color) 9%, white) !important;
     outline: 0 !important;
     border-color: var(--line) !important;
-    box-shadow: none !important;
+    box-shadow: inset 3px 0 0 var(--topic-color) !important;
     transform: none !important;
+  }
+
+  .area-button:focus-visible { outline: 2px solid var(--accent-strong, #1f4f82) !important; outline-offset: -2px; }
+
+  .area-button.active::after {
+    content: "";
+    display: block !important;
+    position: absolute;
+    inset: auto -1rem auto auto;
+    top: 50%;
+    z-index: 2;
+    width: 1rem;
+    height: 2px;
+    background: var(--topic-color) !important;
+    transform: translateY(-50%);
+  }
+
+  .area-index {
+    display: grid;
+    width: 1.9rem;
+    height: 1.9rem;
+    place-items: center;
+    border-radius: 5px;
+    background: var(--topic-color);
+    color: #fff;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
   }
 
   .area-button h2 {
@@ -749,6 +820,7 @@
   }
 
   .selected-publications-label {
+    position: relative;
     display: flex !important;
     margin: 0 0 0.45rem !important;
     color: var(--text) !important;
@@ -758,27 +830,40 @@
     text-transform: none !important;
   }
 
-  .selected-publications-label::before { display: none !important; }
+  .selected-publications-label::before {
+    display: block !important;
+    flex: 0 0 0.58rem;
+    width: 0.58rem;
+    height: 0.58rem;
+    border-radius: 50%;
+    background: var(--selected-area-color) !important;
+  }
 
   .publications-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 0.65rem !important;
+    align-items: start !important;
   }
 
   .pub-card {
+    display: block !important;
     min-height: 0 !important;
     padding: 0.8rem !important;
     border-radius: 8px !important;
+    border-left: 3px solid var(--selected-area-color) !important;
     box-shadow: none !important;
     transform: none !important;
   }
 
-  .pub-content { gap: 0.45rem !important; }
+  .pub-content { justify-content: flex-start !important; gap: 0.4rem !important; }
+  .pub-link-keyword-row { margin-top: 0.1rem !important; }
+  .pub-links { flex-wrap: nowrap !important; align-items: flex-start !important; }
   .pub-title { font-size: 0.98rem !important; line-height: 1.25 !important; }
 
   @media (max-width: 840px) {
     .research-layout { grid-template-columns: 1fr !important; }
     .area-list { position: static !important; }
+    .area-button.active::after { display: none !important; }
     .publications-grid { grid-template-columns: 1fr !important; }
   }
 </style>
@@ -892,25 +977,29 @@
     const AREAS = [
       {
         key: 'constraints',
-        title: 'Constrained Learning',
+        title: 'Controllable Systems',
+        color: '#0f766e',
         image: 'constraints.png',
         keywords: ['controllable', 'constraint', 'constraints', 'constrained', 'domain-knowledge']
       },
       {
         key: 'uncertainty',
         title: 'Uncertainty Quantification',
+        color: '#b45309',
         image: 'uncertainty.png',
         keywords: ['uncertainty', 'calibration', 'confidence', 'robustness']
       },
       {
         key: 'three-d',
         title: '3D Vision & Geometry',
+        color: '#2563eb',
         image: '3D.png',
         keywords: ['3d', '3-d', 'udf', 'sdf', 'implicit', 'implicit-functions', 'mesh', 'geometry', 'reconstruction']
       },
       {
         key: 'generative',
         title: 'Generative Models',
+        color: '#be185d',
         image: 'generative.png',
         keywords: ['generative', 'generative-models', 'diffusion', 'image-generation', 'video-generation']
       }
@@ -951,12 +1040,14 @@
 
     function renderAreaButtons() {
       const list = document.getElementById('area-list');
-      list.innerHTML = AREAS.map(area => `
+      list.innerHTML = AREAS.map((area, index) => `
         <button
           type="button"
           class="area-button${area.key === selectedAreaKey ? ' active' : ''}"
           data-area-key="${escapeHTML(area.key)}"
+          style="--topic-color: ${escapeHTML(area.color)}"
           aria-pressed="${area.key === selectedAreaKey ? 'true' : 'false'}">
+          <span class="area-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
           <h2>${escapeHTML(area.title)}</h2>
         </button>
       `).join('');
@@ -980,7 +1071,7 @@
       const thumbnail = safeURL(pub.thumbnail ? `../../${pub.thumbnail}` : '');
 
       const thumbnailHTML = thumbnail
-        ? `<div class="pub-thumbnail"><img src="${escapeHTML(thumbnail)}" alt="${title}"></div>`
+        ? `<div class="pub-thumbnail" aria-hidden="true"><img src="${escapeHTML(thumbnail)}" alt=""></div>`
         : `<div class="pub-thumbnail" aria-hidden="true"><i class="fas fa-file-lines"></i></div>`;
 
       const keywordsHTML = Array.isArray(pub.keywords)
@@ -1014,9 +1105,7 @@
             .join('')
         : '';
 
-      const linkKeywordRowHTML = linksHTML || keywordsHTML
-        ? `<div class="pub-link-keyword-row">${linksHTML ? `<div class="pub-links">${linksHTML}</div>` : ''}${keywordsHTML ? `<div class="pub-keywords">${keywordsHTML}</div>` : ''}</div>`
-        : '';
+      const linkKeywordRowHTML = `<div class="pub-link-keyword-row"><div class="pub-links">${thumbnailHTML}${linksHTML}</div>${keywordsHTML ? `<div class="pub-keywords">${keywordsHTML}</div>` : ''}</div>`;
 
       card.innerHTML = `<div class="pub-content"><h3 class="pub-title">${title}</h3><div class="pub-meta">${authorsHTML}<span class="pub-venue">${venue}</span><span>${year}</span></div>${linkKeywordRowHTML}</div>`;
 
@@ -1026,6 +1115,7 @@
     function selectArea(areaKey) {
       const area = AREAS.find(item => item.key === areaKey) || AREAS[0];
       selectedAreaKey = area.key;
+      document.querySelector('.research-layout').style.setProperty('--selected-area-color', area.color);
 
       document.querySelectorAll('.area-button').forEach(button => {
         const isActive = button.dataset.areaKey === area.key;

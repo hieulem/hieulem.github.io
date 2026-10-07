@@ -103,9 +103,24 @@
     .person-name a:hover { border-bottom-color: #111827; }
     .person-name a::after { content: " ↗"; font-size: 0.9em; color: #4b5563; }
     .person-meta { color: #667085; }
+    .student-table-wrap { overflow-x: auto; }
+    .student-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+    .student-table col:nth-child(1),
+    .student-table col:nth-child(2),
+    .student-table col:nth-child(3) { width: 28%; }
+    .student-table col:nth-child(4) { width: 16%; }
+    .student-table th, .student-table td { padding: 10px 12px; border-bottom: 1px solid #eef0f2; overflow-wrap: anywhere; }
+    .student-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+    .student-table th { font-size: 13px; font-weight: 600; }
+    .student-table td { color: #667085; }
+    .student-table td:first-child { color: #111827; font-weight: 600; }
+    .student-table td:first-child a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+    .student-table td:first-child a:hover { border-bottom-color: #111827; }
+    .student-table td:first-child a::after { content: " ↗"; font-size: 0.9em; color: #4b5563; }
     @media (max-width: 640px) {
       main { margin-top: 18px !important; padding: 0 14px 28px !important; }
       .people-list li { grid-template-columns: 1fr; gap: 2px; }
+      .student-table th, .student-table td { padding: 9px 6px; font-size: 13px; }
     }
   </style>
 </head>
@@ -115,18 +130,23 @@
     <p>Current students and alumni I have worked with.</p>
     <section>
       <h2>Current students</h2>
-      <ul class="people-list">
-        <li><span class="person-name"><a href="https://sasukepn1999.github.io/" target="_blank" rel="noopener noreferrer">Ba-Thinh Lam</a></span><span class="person-meta">PhD Student, UNCC, 2026–</span></li>
-        <li><span class="person-name">Nguyen (Matt) Nguyen</span><span class="person-meta">PhD Student, UNCC, 2026–</span></li>
-        <li><span class="person-name">Bach Hoang Ngo</span><span class="person-meta">PhD Student, UNCC, 2027–</span></li>
-        <li><span class="person-name"><a href="https://lishuangqi.com/" target="_blank" rel="noopener noreferrer">Shuangqi Li</a></span><span class="person-meta">PhD Student, EPFL, 2024–</span></li>
-        <li><span class="person-name"><a href="https://saqibjaved1.github.io/" target="_blank" rel="noopener noreferrer">Saqib Javed</a></span><span class="person-meta">PhD Student, EPFL, 2024–</span></li>
-        <li><span class="person-name"><a href="https://ilceltico.github.io/" target="_blank" rel="noopener noreferrer">Federico Stella</a></span><span class="person-meta">PhD Student, EPFL, 2024–</span></li>
-        <li><span class="person-name">Shilin Hu</span><span class="person-meta">PhD Student, SBU, 2022–</span></li>
-        <li><span class="person-name"><a href="https://hao-yu-wu.github.io/" target="_blank" rel="noopener noreferrer">Haoyu Wu</a></span><span class="person-meta">PhD Student, SBU, 2024–</span></li>
-        <li><span class="person-name">Ruoyu Xue</span><span class="person-meta">PhD Student, SBU, 2024–</span></li>
-        <li><span class="person-name">Shao-Yu Chang</span><span class="person-meta">PhD Student, SBU, 2025–</span></li>
-      </ul>
+      <div class="student-table-wrap">
+        <table class="student-table">
+          <colgroup><col /><col /><col /><col /></colgroup>
+          <thead><tr><th scope="col">Name</th><th scope="col">Student level</th><th scope="col">School</th><th scope="col">Year</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://sasukepn1999.github.io/" target="_blank" rel="noopener noreferrer">Ba-Thinh Lam</a></td><td>PhD Student</td><td>UNCC</td><td>2026</td></tr>
+            <tr><td><a href="https://bachngoh.github.io/Profile/">Bach Hoang Ngo</a></td><td>PhD Student</td><td>UNCC</td><td>2027</td></tr>
+            <tr><td><a href="https://lishuangqi.com/" target="_blank" rel="noopener noreferrer">Shuangqi Li</a></td><td>PhD Student</td><td>EPFL</td><td>2024</td></tr>
+            <tr><td>Shilin Hu</td><td>PhD Student</td><td>SBU</td><td>2022</td></tr>
+            <tr><td>Ruoyu Xue</td><td>PhD Student</td><td>SBU</td><td>2024</td></tr>
+            <tr><td>Shao-Yu Chang</td><td>PhD Student</td><td>SBU</td><td>2025</td></tr>
+            <tr><td>Thanh-Hai Nguyen</td><td>Undergrad Student</td><td>HCMUS - Vietnam</td><td>2026</td></tr>
+            <tr><td>Thinh-Phuc Le Nguyen</td><td>Undergrad Student</td><td>HCMUS - Vietnam</td><td>2026</td></tr>
+            <tr><td>Si-Tri Ngo</td><td>Undergrad Student</td><td>HCMUS - Vietnam</td><td>2026</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <section>
       <h2>Alumni</h2>
@@ -134,6 +154,10 @@
         <li><span class="person-name"><a href="https://jingyixu.net/" target="_blank" rel="noopener noreferrer">Jingyi Xu</a></span><span class="person-meta">SBU</span></li>
         <li><span class="person-name"><a href="https://prantikhowlader.github.io/" target="_blank" rel="noopener noreferrer">Prantik Howlader</a></span><span class="person-meta">SBU</span></li>
         <li><span class="person-name"><a href="https://www.norange.io/about/" target="_blank" rel="noopener noreferrer">Nikita Durasov</a></span><span class="person-meta">EPFL</span></li>
+        <li><span class="person-name"><a href="https://saqibjaved1.github.io/" target="_blank" rel="noopener noreferrer">Saqib Javed</a></span><span class="person-meta">EPFL</span></li>
+        <li><span class="person-name"><a href="https://ilceltico.github.io/" target="_blank" rel="noopener noreferrer">Federico Stella</a></span><span class="person-meta">EPFL</span></li>
+        <li><span class="person-name"><a href="https://hao-yu-wu.github.io/" target="_blank" rel="noopener noreferrer">Haoyu Wu</a></span><span class="person-meta">SBU</span></li>
+        
       </ul>
     </section>
   </main>
