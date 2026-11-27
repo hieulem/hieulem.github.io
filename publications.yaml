@@ -874,7 +874,7 @@
   year: 2023
   thumbnail: Paper/cvpr23_fsod.png
   links:
-    code: https://github.com/cvlab-stonybrook/TBD
+    paper: https://openaccess.thecvf.com/content/CVPR2023/papers/Xu_Generating_Features_With_Increased_Crop-Related_Diversity_for_Few-Shot_Object_Detection_CVPR_2023_paper.pdf
   notes: null
   tldr: null
   row_style: null
