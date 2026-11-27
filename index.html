@@ -320,27 +320,16 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
   }
 
   function render(pubs) {
-    const maxItems = 15;
+    const maxItems = 10;
     const minAwarded = 4;
     const candidates = pubs.filter(isMainConference);
     const latestYear = Math.max(...candidates.map(pub => Number(pub.year) || 0));
-
-    function displayCompare(a, b) {
-      const yearDiff = (Number(b.year) || 0) - (Number(a.year) || 0);
-      if (yearDiff) return yearDiff;
-      const awardDiff = (hasAward(b) ? 1 : 0) - (hasAward(a) ? 1 : 0);
-      if (awardDiff) return awardDiff;
-      return normalizedVenue(a).localeCompare(normalizedVenue(b)) || String(a.title || '').localeCompare(String(b.title || ''));
-    }
-
-    const ranked = [...candidates].sort(displayCompare);
-    const selected = ranked.slice(0, maxItems);
-    const availableAwarded = ranked.filter(hasAward);
-    const targetAwarded = Math.min(minAwarded, availableAwarded.length);
+    const selected = candidates.slice(0, maxItems);
+    const targetAwarded = Math.min(minAwarded, candidates.filter(hasAward).length);
 
     if (selected.filter(hasAward).length < targetAwarded) {
       const selectedSet = new Set(selected);
-      const awardedToAdd = availableAwarded.filter(pub => !selectedSet.has(pub));
+      const awardedToAdd = candidates.filter(pub => hasAward(pub) && !selectedSet.has(pub));
 
       awardedToAdd.forEach(pub => {
         if (selected.filter(hasAward).length >= targetAwarded) return;

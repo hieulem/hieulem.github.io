@@ -1,6 +1,6 @@
 
 
-- title: 'Importance-Aware OBS Pruning for Diffusion Models'
+- title: 'Importance-Aware Pruning for Diffusion Models'
   authors:
   - Ba-Thinh Lam
   - Srijan Das
@@ -44,7 +44,7 @@
   - interpretability
   - efficient
 
-- title: 'Learning to Generate Multiple Objects from Dense and Occluded Layouts'
+- title: 'Occlusion-Aware Text-to-Image Generation'
   authors:
   - Bach-Hoang Ngo^
   - Si-Tri Ngo^
