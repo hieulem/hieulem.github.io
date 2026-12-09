@@ -1,5 +1,32 @@
 
 
+- title: 'Fixed-Point Smoothing for Group-Wise Quantization'
+  method-name: Fixed-Point Smoothing
+  authors:
+  - Ba-Thinh Lam
+  - Tam Ngoc-Bang Nguyen
+  - Jingyi Xu
+  - Srijan Das
+  - Hieu Le
+  venue: Preprint
+  year: 2027
+  thumbnail: Paper/2027/fixpointq.png
+  links:
+    arxiv: https://arxiv.org/pdf/2612.05140
+    project page: https://sasukepn1999.github.io/Fixed-point-smoothing/
+  notes: null
+  tldr: 'We formulate group-wise quantization smoothing as a fixed-point problem,
+    refining smoothing scales jointly across channels that share a quantization
+    scale. The training-free method reduces output quantization error and improves
+    image and video generation quality across multiple diffusion transformer models.'
+  row_style: null
+  keywords:
+  - diffusion-models
+  - model-compression
+  - quantization
+  - efficient
+  - generative-models
+
 - title: 'Importance-Aware Pruning for Diffusion Models'
   authors:
   - Ba-Thinh Lam
